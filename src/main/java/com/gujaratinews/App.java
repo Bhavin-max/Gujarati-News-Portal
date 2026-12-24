@@ -3,9 +3,17 @@ package com.gujaratinews;
 
 import java.util.Scanner;
 
+import io.sentry.Sentry;
+
 public class App {
 
     public static void main(String[] args) {
+
+        // Initialize Sentry Error Monitoring
+        Sentry.init(options -> {
+            options.setDsn(System.getenv("SENTRY_DSN"));
+            options.setDebug(false);
+        });
 
         Scanner sc = new Scanner(System.in);
         int choice;
@@ -72,16 +80,13 @@ public class App {
                     if (search.equalsIgnoreCase(
                             "Gujarat Government Announces New Scheme")) {
                         System.out.println("News Found!");
-                    }
-                    else if (search.equalsIgnoreCase(
+                    } else if (search.equalsIgnoreCase(
                             "Vadodara Development Project")) {
                         System.out.println("News Found!");
-                    }
-                    else if (search.equalsIgnoreCase(
+                    } else if (search.equalsIgnoreCase(
                             "Ahmedabad Latest Updates")) {
                         System.out.println("News Found!");
-                    }
-                    else {
+                    } else {
                         System.out.println("News Not Found!");
                     }
                     break;
@@ -98,5 +103,6 @@ public class App {
         } while (choice != 0);
 
         sc.close();
+        Sentry.close();
     }
 }
