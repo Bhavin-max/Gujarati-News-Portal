@@ -1,8 +1,6 @@
-
 package com.gujaratinews;
 
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertEquals;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -11,87 +9,66 @@ import org.junit.Test;
 
 public class AppTest {
 
+    private String captureOutput(Runnable action) {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream original = System.out;
+
+        try {
+            System.setOut(new PrintStream(output));
+            action.run();
+        } finally {
+            System.setOut(original);
+        }
+
+        return output.toString();
+    }
+
     @Test
     public void testGujaratNews() {
         NewsCategory category = new NewsCategory();
 
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(output));
+        String result = captureOutput(category::showGujaratNews);
 
-        category.showGujaratNews();
-se
-        System.setOut(System.out);
-
-        assertTrue(output.toString().contains("Gujarat News"));
-        assertTrue(output.toString().contains("Vadodara Development Project"));
+        assertTrue(result.contains("Gujarat News"));
+        assertTrue(result.contains("Vadodara Development Project"));
     }
 
     @Test
     public void testNationalNews() {
         NewsCategory category = new NewsCategory();
 
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        PrintStream original = System.out;
-        System.setOut(new PrintStream(output));
+        String result = captureOutput(category::showNationalNews);
 
-        try {
-            category.showNationalNews();
-        } finally {
-            System.setOut(original);
-        }
-
-        assertTrue(output.toString().contains("National News"));
-        assertTrue(output.toString().contains("Education News"));
+        assertTrue(result.contains("National News"));
+        assertTrue(result.contains("Education News"));
     }
 
     @Test
     public void testInternationalNews() {
         NewsCategory category = new NewsCategory();
 
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        PrintStream original = System.out;
-        System.setOut(new PrintStream(output));
+        String result = captureOutput(category::showInternationalNews);
 
-        try {
-            category.showInternationalNews();
-        } finally {
-            System.setOut(original);
-        }
-
-        assertTrue(output.toString().contains("International News"));
+        assertTrue(result.contains("International News"));
     }
 
     @Test
     public void testSportsNews() {
         NewsCategory category = new NewsCategory();
 
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        PrintStream original = System.out;
-        System.setOut(new PrintStream(output));
+        String result = captureOutput(category::showSportsNews);
 
-        try {
-            category.showSportsNews();
-        } finally {
-            System.setOut(original);
-        }
-
-        assertTrue(output.toString().contains("Cricket Latest Updates"));
+        assertTrue(result.contains("Sports News"));
+        assertTrue(result.contains("Cricket Latest Updates"));
     }
 
     @Test
     public void testEntertainmentNews() {
         NewsCategory category = new NewsCategory();
 
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        PrintStream original = System.out;
-        System.setOut(new PrintStream(output));
+        String result = captureOutput(category::showEntertainmentNews);
 
-        try {
-            category.showEntertainmentNews();
-        } finally {
-            System.setOut(original);
-        }
-
-        assertTrue(output.toString().contains("Bollywood News"));
+        assertTrue(result.contains("Entertainment News"));
+        assertTrue(result.contains("Bollywood News"));
     }
 }
