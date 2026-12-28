@@ -18,6 +18,11 @@ public class GujaratiNewsPortalApplication {
             options.setDebug(false);
         });
 
+        // Send a test event to Sentry
+        Sentry.captureMessage(
+            "Gujarati News Portal Production Sentry Test"
+        );
+
         // Start Spring Boot application
         SpringApplication.run(GujaratiNewsPortalApplication.class, args);
     }
