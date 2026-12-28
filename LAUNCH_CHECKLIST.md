@@ -1,1 +1,2 @@
-**Note:** The web application is live and its main user interactions have been tested. JaCoCo test coverage report has been generated with 96% instruction coverage and 95% branch coverage. Database integration, real news content, production web monitoring verification, and final demo video are still pending.
+
+**Note:** The web application is live on Render and its main user interactions have been tested successfully. JaCoCo test coverage report has been generated with 96% instruction coverage and 95% branch coverage. GitHub Actions CI/CD, Playwright end-to-end tests, and Sentry production error monitoring have been configured and verified. Database integration, real news content, and the final demo video are still pending.
