@@ -1,3 +1,4 @@
+
 package com.gujaratinews;
 
 import org.springframework.web.bind.annotation.GetMapping;

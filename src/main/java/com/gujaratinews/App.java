@@ -1,3 +1,4 @@
+
 package com.gujaratinews;
 
 import java.util.Scanner;
@@ -9,7 +10,8 @@ public class App {
 
         // Initialize Sentry Error Monitoring
         Sentry.init(options -> {
-            options.setDsn(System.getenv("SENTRY_DSN"));
+            String dsn = System.getenv("SENTRY_DSN");
+            options.setDsn(dsn == null ? "" : dsn);
             options.setDebug(false);
         });
 
