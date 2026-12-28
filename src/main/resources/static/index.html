@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujarati News Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #c62828;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+        }
+
+        nav {
+            background-color: #222;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav button {
+            color: white;
+            background: transparent;
+            border: none;
+            margin: 8px 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        nav button:hover {
+            color: #ffccbc;
+            background-color: #444;
+            border-radius: 5px;
+        }
+
+        .container {
+            width: 90%;
+            margin: 25px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .search-box button,
+        .reset-button,
+        .read-more {
+            padding: 12px 20px;
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover,
+        .reset-button:hover,
+        .read-more:hover {
+            background: #8e0000;
+        }
+
+        .news-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #c62828;
+            border-radius: 5px;
+        }
+
+        .news-card h2 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            margin-top: 15px;
+        }
+
+        .news-details {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fce4ec;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+
+        .reset-button {
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            nav button {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+
+            .news-image {
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ગુજરાતી ન્યૂઝ પોર્ટલ</h1>
+        <p>Your Trusted Source for Latest News</p>
+    </header>
+
+    <nav>
+        <button type="button" onclick="filterCategory('all')">Home</button>
+        <button type="button" onclick="filterCategory('all')">Latest News</button>
+        <button type="button" onclick="filterCategory('gujarat')">Gujarat</button>
+        <button type="button" onclick="filterCategory('national')">National</button>
+        <button type="button" onclick="filterCategory('sports')">Sports</button>
+        <button type="button" onclick="filterCategory('entertainment')">Entertainment</button>
+    </nav>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome to Gujarati News Portal</h2>
+            <p>Get the latest news and updates from Gujarat and around the world.</p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search Gujarati News..."
+                oninput="searchNews()">
+
+            <button type="button" onclick="searchNews()">Search</button>
+        </div>
+
+        <button type="button" class="reset-button"
+                onclick="resetNews()">Show All News</button>
+
+        <!-- Gujarat News -->
+        <div class="news-card" data-category="gujarat">
+
+            <img class="news-image"
+                 src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80"
+                 alt="Gujarat city">
+
+            <h2>Gujarat News</h2>
+            <p>Latest updates from Gujarat.</p>
+
+            <button class="read-more" type="button"
+                    onclick="toggleDetails('details1', this)">
+                Read More
+            </button>
+
+            <div class="news-details" id="details1">
+                <p>Get the latest updates about Gujarat government,
+                education, infrastructure, development and important
+                events happening across Gujarat.</p>
+            </div>
+        </div>
+
+        <!-- Vadodara News -->
+        <div class="news-card" data-category="gujarat">
+
+            <img class="news-image"
+                 src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80"
+                 alt="City development">
+
+            <h2>Vadodara Development Project</h2>
+            <p>Get the latest updates about development projects in Vadodara.</p>
+
+            <button class="read-more" type="button"
+                    onclick="toggleDetails('details2', this)">
+                Read More
+            </button>
+
+            <div class="news-details" id="details2">
+                <p>Vadodara is seeing development in infrastructure,
+                roads, public facilities and other city improvement projects.
+                These initiatives aim to improve facilities for residents.</p>
+            </div>
+        </div>
+
+        <!-- National News -->
+        <div class="news-card" data-category="national">
+
+            <img class="news-image"
+                 src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+                 alt="National government building">
+
+            <h2>National News</h2>
+            <p>Latest government, education and technology updates.</p>
+
+            <button class="read-more" type="button"
+                    onclick="toggleDetails('details3', this)">
+                Read More
+            </button>
+
+            <div class="news-details" id="details3">
+                <p>Read updates about national government announcements,
+                education, science, technology and important events
+                from different parts of India.</p>
+            </div>
+        </div>
+
+        <!-- Sports News -->
+        <div class="news-card" data-category="sports">
+
+            <img class="news-image"
+                 src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1200&q=80"
+                 alt="Sports running event">
+
+            <h2>Sports News</h2>
+            <p>Latest cricket, football and sports updates.</p>
+
+            <button class="read-more" type="button"
+                    onclick="toggleDetails('details4', this)">
+                Read More
+            </button>
+
+            <div class="news-details" id="details4">
+                <p>Get sports updates, cricket match information,
+                football news, tournament results and other sports events.</p>
+            </div>
+        </div>
+
+        <!-- Entertainment News -->
+        <div class="news-card" data-category="entertainment">
+
+            <img class="news-image"
+                 src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80"
+                 alt="Cinema entertainment">
+
+            <h2>Entertainment News</h2>
+            <p>Latest Bollywood, movies and celebrity updates.</p>
+
+            <button class="read-more" type="button"
+                    onclick="toggleDetails('details5', this)">
+                Read More
+            </button>
+
+            <div class="news-details" id="details5">
+                <p>Explore entertainment updates including Bollywood,
+                new movie releases, celebrity news and television updates.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Gujarati News Portal. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        let selectedCategory = "all";
+
+        function closeAllDetails() {
+
+            let allDetails = document.querySelectorAll(".news-details");
+            let allButtons = document.querySelectorAll(".read-more");
+
+            allDetails.forEach(function(detail) {
+                detail.style.display = "none";
+            });
+
+            allButtons.forEach(function(button) {
+                button.innerText = "Read More";
+            });
+        }
+
+        function filterCategory(category) {
+
+            selectedCategory = category;
+
+            document.getElementById("searchInput").value = "";
+
+            showNews();
+        }
+
+        function searchNews() {
+            showNews();
+        }
+
+        function showNews() {
+
+            let searchText = document
+                .getElementById("searchInput")
+                .value.toLowerCase().trim();
+
+            let cards = document.querySelectorAll(".news-card");
+
+            cards.forEach(function(card) {
+
+                let category = card.getAttribute("data-category");
+
+                let title = card.querySelector("h2").innerText.toLowerCase();
+
+                let description = card.querySelector("p").innerText.toLowerCase();
+
+                let categoryMatch =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+                let searchMatch =
+                    title.includes(searchText) ||
+                    description.includes(searchText);
+
+                let details = card.querySelector(".news-details");
+                details.style.display = "none";
+
+                let button = card.querySelector(".read-more");
+                button.innerText = "Read More";
+
+                if (categoryMatch && searchMatch) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+        }
+
+        function resetNews() {
+
+            selectedCategory = "all";
+
+            document.getElementById("searchInput").value = "";
+
+            showNews();
+        }
+
+        function toggleDetails(id, button) {
+
+            let details = document.getElementById(id);
+
+            if (details.style.display === "block") {
+
+                details.style.display = "none";
+                button.innerText = "Read More";
+
+            } else {
+
+                closeAllDetails();
+
+                details.style.display = "block";
+                button.innerText = "Read Less";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

@@ -8,7 +8,7 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,5 +22,45 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install Node Dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Run Maven Tests and Build
         run: mvn --batch-mode clean verify
+
+      - name: Start Gujarati News Portal
+        run: |
+          nohup mvn spring-boot:run > app.log 2>&1 &
+          
+      - name: Wait for Application
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8080/ > /dev/null; then
+              echo "Application started successfully"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Application failed to start"
+          cat app.log
+          exit 1
+
+      - name: Run Playwright E2E Tests
+        run: npx playwright test --reporter=html
+
+      - name: Upload Playwright HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-report
+          path: playwright-report/
+          retention-days: 30
